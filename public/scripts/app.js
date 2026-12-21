@@ -19,10 +19,27 @@ class TaskFlow {
         };
 
         this.initializeApp();
+        this.initializeTheme();
         this.bindEvents();
 
         // Load tasks asynchronously after setup
         this.initializeData();
+    }
+
+    initializeTheme() {
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('taskflow_theme');
+
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeToggle.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('taskflow_theme', isDark ? 'dark' : 'light');
+        });
     }
 
     async initializeData() {
