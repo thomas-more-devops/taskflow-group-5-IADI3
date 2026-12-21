@@ -6,7 +6,7 @@
 **Try TaskFlow now:** [https://raja798990.github.io/taskflow-group-5-IADI3](https://raja798990.github.io/taskflow-group-5-IADI3)
 
 ## 📊 Project Status
-![TaskFlow](https://img.shields.io/badge/TaskFlow-v1.0.0-blue.svg)
+![TaskFlow](https://img.shields.io/badge/TaskFlow-v2.0.0-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Raja798990/taskflow-group-5-IADI3)
 ![GitHub issues](https://img.shields.io/github/issues/Raja798990/taskflow-group-5-IADI3)
@@ -365,7 +365,13 @@ Thanks to all the students and developers who contributed to this project:
 
 ## 🔄 Version History
 
-### v1.0.0 (Current)
+### v2.0.0 (Current)
+- 🚀 New Features: task priorities, categories, due dates, search & filter, dark mode toggle
+- 🏗️ Node.js/Express backend with a REST API, containerized with Docker
+- 🎨 Improvements: CI/CD pipeline, issue/PR templates, contributing guidelines
+- 🐛 Bug Fixes: API calls now check response status instead of assuming success; clearing all tasks now persists via the API
+
+### v1.0.0
 - ✨ Initial release with core functionality
 - 🎨 Modern, responsive design
 - 💾 Local storage persistence
