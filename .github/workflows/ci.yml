@@ -25,23 +25,23 @@ jobs:
     - name: 📦 Install dependencies
       run: |
         if [ -f package.json ]; then
-          npm ci
+          npm ci --include=dev
         else
           echo "No package.json found, skipping npm install"
         fi
-        
+
     - name: 🧹 Run ESLint
       run: |
         if [ -f package.json ]; then
-          npm run lint || echo "Linting not configured, skipping"
+          npm run lint --if-present
         else
           echo "No package.json found, skipping linting"
         fi
-        
+
     - name: 🧪 Run tests
       run: |
         if [ -f package.json ]; then
-          npm test || echo "Tests not configured, skipping"
+          npm test --if-present
         else
           echo "No package.json found, skipping tests"
         fi
@@ -108,7 +108,7 @@ jobs:
         echo "🏗️ Validating TaskFlow build..."
         
         # Check all required files exist
-        required_files=("index.html" "styles/main.css" "scripts/app.js" "README.md")
+        required_files=("public/index.html" "public/styles/main.css" "public/scripts/app.js" "README.md")
         for file in "${required_files[@]}"; do
           if [ -f "$file" ]; then
             echo "✅ $file exists"
