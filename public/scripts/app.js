@@ -151,6 +151,9 @@ class TaskFlow {
                     dueDate: dueDate || null
                 })
             });
+            if (!response.ok) {
+                throw new Error(`Server responded with ${response.status}`);
+            }
             const savedTask = await response.json();
 
             // Map the saved task to our frontend format
@@ -183,7 +186,10 @@ class TaskFlow {
     async deleteTask(taskId) {
         if (confirm('Are you sure you want to delete this task?')) {
             try {
-                await fetch(`/api/tasks/${taskId}`, { method: 'DELETE' });
+                const response = await fetch(`/api/tasks/${taskId}`, { method: 'DELETE' });
+                if (!response.ok) {
+                    throw new Error(`Server responded with ${response.status}`);
+                }
                 this.tasks = this.tasks.filter(task => task.id !== taskId);
                 this.renderTasks();
                 this.updateStats();
@@ -207,11 +213,14 @@ class TaskFlow {
             };
 
             try {
-                await fetch(`/api/tasks/${taskId}`, {
+                const response = await fetch(`/api/tasks/${taskId}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(updatedTask)
                 });
+                if (!response.ok) {
+                    throw new Error(`Server responded with ${response.status}`);
+                }
 
                 task.completed = updatedTask.completed;
                 task.completedAt = updatedTask.completedAt;
@@ -240,11 +249,14 @@ class TaskFlow {
                 };
 
                 try {
-                    await fetch(`/api/tasks/${taskId}`, {
+                    const response = await fetch(`/api/tasks/${taskId}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(updatedTask)
                     });
+                    if (!response.ok) {
+                        throw new Error(`Server responded with ${response.status}`);
+                    }
 
                     task.text = newText.trim();
                     this.renderTasks();
@@ -800,14 +812,21 @@ class TaskFlow {
         this.showNotification('Tasks exported successfully!', 'success');
     }
 
-    clearAllTasks() {
+    async clearAllTasks() {
         if (confirm('Are you sure you want to delete ALL tasks? This cannot be undone.')) {
-            this.tasks = [];
-            this.saveTasks();
-            this.renderTasks();
-            this.updateStats();
-            this.updateSearchResults();
-            this.showNotification('All tasks cleared!', 'success');
+            try {
+                await Promise.all(
+                    this.tasks.map(task => fetch(`/api/tasks/${task.id}`, { method: 'DELETE' }))
+                );
+                this.tasks = [];
+                this.renderTasks();
+                this.updateStats();
+                this.updateSearchResults();
+                this.showNotification('All tasks cleared!', 'success');
+            } catch (error) {
+                console.error('Error clearing tasks:', error);
+                this.showNotification('Failed to clear all tasks!', 'error');
+            }
         }
     }
 }
